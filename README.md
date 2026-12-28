@@ -1,4 +1,4 @@
-﻿# .NET Skills — .NET 8/10 RESTful API 開發技能包
+# .NET Skills — .NET 8/10 RESTful API 開發技能包
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Version](https://img.shields.io/badge/version-0.2.0-blue.svg)](CHANGELOG.md)
@@ -35,7 +35,7 @@
 ### 1. 一鍵安裝 (Install)
 在您的 **.NET 專案根目錄**下開啟 PowerShell 視窗，並貼上執行以下指令：
 ```powershell
-PowerShell -ExecutionPolicy Bypass -Command "iwr https://raw.githubusercontent.com/andychang0121/dotnet-skills/master/scripts/install.ps1 | iex"
+PowerShell -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/andychang0121/dotnet-skills/master/scripts/online.ps1 | iex"
 ```
 *執行時輸入 `Y` 確認，並選擇您所使用的開發工具（1. VS Code/VS, 2. Cursor, 3. Antigravity），即安裝完成！*
 
@@ -46,9 +46,9 @@ PowerShell -ExecutionPolicy Bypass -Command "iwr https://raw.githubusercontent.c
 ### 3. 一鍵解除安裝 (Uninstall)
 若想完全清除技能包檔案並恢復專案原狀，在**專案根目錄**下執行：
 ```powershell
-PowerShell -ExecutionPolicy Bypass -Command "iwr https://raw.githubusercontent.com/andychang0121/dotnet-skills/master/scripts/uninstall.ps1 | iex"
+PowerShell -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create((irm https://raw.githubusercontent.com/andychang0121/dotnet-skills/master/scripts/online.ps1))) uninstall"
 ```
-*此指令會自動偵測已安裝的 AI 工具，並將其產生的技能資料夾與路由設定徹底清除。*
+*此指令會自動偵測已安裝的 AI 工具，移除本套件安裝的 skill 與路由設定，您自己的 skill 會保留。舊版安裝的專案沒有安裝清單，skill 不會自動刪除，請依畫面列出的項目手動移除。*
 
 ---
 
@@ -61,7 +61,7 @@ PowerShell -ExecutionPolicy Bypass -Command "iwr https://raw.githubusercontent.c
 **⭐ 方式一：從 GitHub 線上安裝（當你的 Repo 已設為公開時使用）**
 
 ```powershell
-PowerShell -ExecutionPolicy Bypass -Command "iwr https://raw.githubusercontent.com/andychang0121/dotnet-skills/master/scripts/install.ps1 | iex"
+PowerShell -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/andychang0121/dotnet-skills/master/scripts/online.ps1 | iex"
 ```
 
 **⭐ 方式二：本機直接安裝（如果你已 Clone 此 Repo 到本機，可直接執行腳本）**
@@ -385,6 +385,7 @@ public class GlobalExceptionHandler(ILogger<GlobalExceptionHandler> logger)
 
 | 腳本 | 用途 |
 |------|------|
+| `scripts/online.ps1` | 線上安裝／解除安裝的入口，下載並執行對應腳本 |
 | `scripts/install.ps1` | 一鍵安裝，互動選擇 AI 工具 |
 | `scripts/validate-skills.ps1` | 驗證所有 Skill 結構完整性 |
 | `scripts/generate-index.ps1` | 自動更新 README Skill 清單 |
@@ -435,6 +436,9 @@ public class GlobalExceptionHandler(ILogger<GlobalExceptionHandler> logger)
 MIT License — Copyright (c) 2026 Andy Chang
 
 詳見 [LICENSE](LICENSE)。
+
+
+
 
 
 

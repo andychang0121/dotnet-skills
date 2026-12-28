@@ -1,0 +1,14 @@
+# 工作紀錄
+
+## 紀錄
+
+### 2026-12-28
+
+- [Claude / Opus] 修復安裝與解除安裝腳本，已開 PR #1 到 `dev`（`fix/uninstall-keep-user-skills`）
+  - 解除安裝只刪安裝清單（`.dotnet-skills-installed.txt`）內的 skill，原本會刪掉整個 skills 目錄
+  - 安裝不再覆蓋使用者原有的同名 skill；設定檔的路由段落加起訖標記，解除時不動其他內容
+  - 決定：舊版安裝、沒有清單檔的專案，解除時一個都不刪，只列出來；不用名稱清單猜，避免誤刪使用者的同名 skill
+  - 一鍵指令改用 `irm` 執行新的 `scripts/online.ps1`：`install.ps1` 需要 BOM 才能在 PowerShell 5.1 直接執行，但有 BOM 就不能用 `irm | iex`
+  - 路由段落的比對規則在 `install.ps1` 和 `uninstall.ps1` 各有一份，修改時要同步
+  - PowerShell 7 與 5.1 各 33 項測試通過；線上入口只用本機 HTTP 伺服器測過，同步到 `master` 後要從 GitHub 實測一次
+  - 分支從 `master` 開，因為 `dev` 落後 `master` 4 個 commit，PR 一併帶入
