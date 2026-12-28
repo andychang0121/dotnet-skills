@@ -1,5 +1,10 @@
 ﻿# .NET Skills — .NET 8/10 RESTful API 開發技能包
 
+> [!WARNING]
+> **本專案已停止維護（2026-12-28）**，不再更新或修正問題，也不建議新專案安裝。
+> 建議改用微軟官方的 [dotnet/skills](https://github.com/dotnet/skills)。
+> 已安裝的專案可照下方「一鍵解除安裝」移除。
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Version](https://img.shields.io/badge/version-0.3.0-blue.svg)](CHANGELOG.md)
 
