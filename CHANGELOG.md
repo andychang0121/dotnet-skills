@@ -4,6 +4,8 @@
 
 ## [未發布]
 
+## [0.3.0] - 2026-12-28
+
 ### 新增
 
 - `scripts/online.ps1`：線上安裝與解除安裝的入口，Windows PowerShell 5.1 也能使用
@@ -66,6 +68,7 @@
 - Evals 評估框架（4 套 × 3 Scenario）
 - GitHub Actions 自動化工作流程
 
-[未發布]: https://github.com/andychang0121/dotnet-skills/compare/v0.2.0...HEAD
+[未發布]: https://github.com/andychang0121/dotnet-skills/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/andychang0121/dotnet-skills/releases/tag/v0.3.0
 [0.2.0]: https://github.com/andychang0121/dotnet-skills/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/andychang0121/dotnet-skills/releases/tag/v0.1.0
