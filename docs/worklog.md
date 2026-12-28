@@ -4,6 +4,9 @@
 
 ### 2026-12-28
 
+- [Claude / Opus] 決定停止維護並封存 GitHub repo，改用微軟官方 `dotnet/skills`；`README.md` 開頭加上停止維護說明
+  - 已知未修：`CreatedAtAction(nameof(GetAsync))` 範例在預設設定下會找不到路由（查文件得知，未實測）、`middleware` 範例把 `exception.Message` 回給前端、`marketplace.json` 驗證不通過
+- [Claude / Opus] 移除 `sync-to-main.yml`：遠端沒有 `main` 分支，同步一律用 `sync-to-master.yml`
 - [Claude / Opus] 發布 v0.3.0：安裝與解除安裝的行為有變，升 MINOR
 - [Claude / Opus] 修正 `sync-to-master.yml` 與 `release.yml`：宣告 `contents: write`，同步改成合併 `origin/dev`
   - repo 的 Actions 預設權限是唯讀，原本預期 push 和建立 Release 都會被拒；從 `master` 執行時也沒有本機的 `dev` 分支
