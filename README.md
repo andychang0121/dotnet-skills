@@ -1,4 +1,4 @@
-﻿# .NET Skills — .NET 8/10 RESTful API 開發技能包
+# .NET Skills — .NET 8/10 RESTful API 開發技能包
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Version](https://img.shields.io/badge/version-0.2.0-blue.svg)](CHANGELOG.md)
@@ -8,6 +8,16 @@
 > **所有技能文件均以繁體中文撰寫。**
 
 ---
+
+# .NET Skills 專案說明
+
+此專案已完成以下更新：
+- 所有文件、工作流程與腳本中指向 `main` 分支的引用已全部改為 `master`。
+- 新增 `sync-to-master.yml` 工作流程以同步 `dev` 分支至 `master`。
+- `release.yml` 中的快速安裝指令已更新為使用 `master` 分支的腳本 URL。
+- `implementation_plan.md` 中的 GitHub Actions 表格已更新相應項目。
+
+以上變更確保專案在 `master` 為主要分支的環境中正常運作。
 
 ## 📋 系統需求 (System Requirements)
 
@@ -25,7 +35,7 @@
 ### 1. 一鍵安裝 (Install)
 在您的 **.NET 專案根目錄**下開啟 PowerShell 視窗，並貼上執行以下指令：
 ```powershell
-PowerShell -ExecutionPolicy Bypass -Command "iwr https://raw.githubusercontent.com/andychang0121/dotnet-skills/master/scripts/install.ps1 | iex"
+PowerShell -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/andychang0121/dotnet-skills/master/scripts/online.ps1 | iex"
 ```
 *執行時輸入 `Y` 確認，並選擇您所使用的開發工具（1. VS Code/VS, 2. Cursor, 3. Antigravity），即安裝完成！*
 
@@ -36,9 +46,9 @@ PowerShell -ExecutionPolicy Bypass -Command "iwr https://raw.githubusercontent.c
 ### 3. 一鍵解除安裝 (Uninstall)
 若想完全清除技能包檔案並恢復專案原狀，在**專案根目錄**下執行：
 ```powershell
-PowerShell -ExecutionPolicy Bypass -Command "iwr https://raw.githubusercontent.com/andychang0121/dotnet-skills/master/scripts/uninstall.ps1 | iex"
+PowerShell -ExecutionPolicy Bypass -Command "& ([scriptblock]::Create((irm https://raw.githubusercontent.com/andychang0121/dotnet-skills/master/scripts/online.ps1))) uninstall"
 ```
-*此指令會自動偵測已安裝的 AI 工具，並將其產生的技能資料夾與路由設定徹底清除。*
+*此指令會自動偵測已安裝的 AI 工具，移除本套件安裝的 skill 與路由設定，您自己的 skill 會保留。舊版安裝的專案沒有安裝清單，skill 不會自動刪除，請依畫面列出的項目手動移除。*
 
 ---
 
@@ -51,7 +61,7 @@ PowerShell -ExecutionPolicy Bypass -Command "iwr https://raw.githubusercontent.c
 **⭐ 方式一：從 GitHub 線上安裝（當你的 Repo 已設為公開時使用）**
 
 ```powershell
-PowerShell -ExecutionPolicy Bypass -Command "iwr https://raw.githubusercontent.com/andychang0121/dotnet-skills/master/scripts/install.ps1 | iex"
+PowerShell -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/andychang0121/dotnet-skills/master/scripts/online.ps1 | iex"
 ```
 
 **⭐ 方式二：本機直接安裝（如果你已 Clone 此 Repo 到本機，可直接執行腳本）**
@@ -375,10 +385,39 @@ public class GlobalExceptionHandler(ILogger<GlobalExceptionHandler> logger)
 
 | 腳本 | 用途 |
 |------|------|
+| `scripts/online.ps1` | 線上安裝／解除安裝的入口，下載並執行對應腳本 |
 | `scripts/install.ps1` | 一鍵安裝，互動選擇 AI 工具 |
 | `scripts/validate-skills.ps1` | 驗證所有 Skill 結構完整性 |
 | `scripts/generate-index.ps1` | 自動更新 README Skill 清單 |
 
+---
+## 🛠️ 故障排除 / FAQ
+
+以下列出常見問題與解決方式：
+
+### 1. 安裝腳本執行失敗，顯示「git not found」或類似錯誤
+- 請先安裝 Git，並確保 `git` 指令在系統 `PATH` 中。
+- 在 PowerShell 中執行 `git --version` 以確認。
+
+### 2. 環境檢查失敗（`check‑env.ps1` 返回非零代碼）
+- 確認已安裝 .NET SDK 8.0+，執行 `dotnet --list‑sdks`。
+- 若未安裝，請至 https://dotnet.microsoft.com/download 下載安裝。
+- 確認 C# 12+ 與 .NET 8.0 以上的相容性。
+
+### 3. 指定的專案路徑不存在或無法建立
+- 確認路徑權限，確保當前使用者對目錄有寫入權限。
+- 若使用相對路徑，請先切換至正確的工作目錄或提供完整絕對路徑。
+
+### 4. AI 工具選擇錯誤或未偵測到
+- 重新執行安裝腳本並手動輸入正確的選項 (1‑3)。
+- 若使用 Antigravity，請確認已安裝並可在 PowerShell 中呼叫。
+
+### 5. 安裝完成後 Skills 未顯示或路由設定未加入
+- 檢查 `scripts/install.ps1` 中的 `$SkillsTarget`、`$ConfigTarget` 是否正確指向您的專案目錄。
+- 手動檢查 `.github/skills`、`.cursor/skills`、`.agents/skills` 是否已存在相應 Skill 資料夾。
+- 若路由檔案已存在，請確認 `AGENTS.md`（或對應檔案）中已加入路由段落。
+
+如仍有問題，請於 Issues 區提出，或參考完整文件 https://github.com/andychang0121/dotnet-skills。
 ---
 
 ## 🤝 貢獻
@@ -397,6 +436,13 @@ public class GlobalExceptionHandler(ILogger<GlobalExceptionHandler> logger)
 MIT License — Copyright (c) 2026 Andy Chang
 
 詳見 [LICENSE](LICENSE)。
+
+
+
+
+
+
+
 
 
 

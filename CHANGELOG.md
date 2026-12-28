@@ -2,6 +2,26 @@
 
 本文件紀錄所有重要的版本變更，格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.0.0/)，版本號遵循 [Semantic Versioning](https://semver.org/)。
 
+## [未發布]
+
+### 新增
+
+- `scripts/online.ps1`：線上安裝與解除安裝的入口，Windows PowerShell 5.1 也能使用
+
+### 變更
+
+- 一鍵安裝、解除安裝的指令改用 `irm` 執行 `online.ps1`，請改用 README 的新指令；舊的 `iwr ... install.ps1 | iex` 不能使用
+- 安裝時不再覆蓋原本就存在的同名 skill。舊版安裝的專案沒有安裝清單，重裝前請先手動移除舊的 skill，否則不會更新
+- 設定檔不是 UTF-8 或 UTF-16 編碼時停止安裝，避免寫成亂碼
+
+### 修復
+
+- 解除安裝不再刪除使用者自己的 skill，只移除安裝清單（`.dotnet-skills-installed.txt`）內的項目。舊版安裝的專案只會列出 skill，需手動移除
+- 解除安裝不再刪除設定檔中路由設定之後的內容，並保留原本的編碼與換行
+- 重複安裝不再重複追加路由設定
+- 下載、複製、寫檔或刪除失敗時顯示錯誤並回傳非 0 結束碼，不再顯示成功
+- `-ToolChoice` 只接受 0 到 3
+
 ## [0.2.0] - 2026-06-10
 
 ### 新增

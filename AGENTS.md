@@ -1,14 +1,14 @@
-﻿# .NET Skills 開發指南
+# .NET Skills 開發指南
 
 本文件提供給貢獻者與 AI Agent 使用，說明如何維護與擴充本 Skill 庫。
 
 ## 分支策略
 
-> **重要：禁止直接推送到 `main` 分支！**
+> **重要：禁止直接推送到 `master` 分支！**
 
 | 分支 | 用途 | 提交方式 |
 |------|------|----------|
-| `main` | 發布分支（使用者安裝的來源） | 禁止直接 commit，透過 GitHub Action 同步 |
+| `master` | 發布分支（使用者安裝的來源） | 禁止直接 commit，透過 GitHub Action 同步 |
 | `dev` | 開發分支（所有開發工作） | 透過 PR 提交 |
 
 ## 新增 Skill 步驟
@@ -80,7 +80,7 @@ invocable: false
 1. 更新 `.claude-plugin/plugin.json` 的 `version` 欄位
 2. 更新 `CHANGELOG.md`
 3. Push semver tag：`git tag v0.x.0 && git push origin v0.x.0`
-4. GitHub Actions 自動建立 Release 並同步至 `main`
+4. GitHub Actions 自動建立 Release 並同步至 `master`
 
 ## Eval 規格
 
