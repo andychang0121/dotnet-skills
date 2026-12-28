@@ -4,6 +4,7 @@
 
 ### 2026-12-28
 
+- [Claude / Opus] 修復 `generate-index.ps1` 每次 commit 都讓 `README.md` 檔尾多一個空行，PowerShell 7 還會拿掉 BOM；一併清掉累積的 29 個空行
 - [Claude / Opus] 修復安裝與解除安裝腳本，已開 PR #1 到 `dev`（`fix/uninstall-keep-user-skills`）
   - 解除安裝只刪安裝清單（`.dotnet-skills-installed.txt`）內的 skill，原本會刪掉整個 skills 目錄
   - 安裝不再覆蓋使用者原有的同名 skill；設定檔的路由段落加起訖標記，解除時不動其他內容

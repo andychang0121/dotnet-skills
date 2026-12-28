@@ -67,7 +67,9 @@ if (Test-Path $ReadmePath) {
         $UpdatedReadmeContent = [regex]::Replace($ReadmeContent, $Pattern, $NewTableContent)
         
         # 以 UTF-8 with BOM 寫回檔案以避免亂碼並與專案編碼一致
-        $UpdatedReadmeContent | Out-File -FilePath $ReadmePath -Encoding UTF8
+        # 不用 Out-File：它每次都會在檔尾多加換行，PowerShell 7 還會拿掉 BOM
+        $UpdatedReadmeContent = $UpdatedReadmeContent.TrimEnd() + "`r`n"
+        [System.IO.File]::WriteAllText($ReadmePath, $UpdatedReadmeContent, (New-Object System.Text.UTF8Encoding($true)))
         Write-Host "  🎉 README.md 更新成功！" -ForegroundColor Green
     } else {
         Write-Host "  ❌ 找不到標記！請確認 README.md 中有 $StartMarker 與 $EndMarker" -ForegroundColor Red
