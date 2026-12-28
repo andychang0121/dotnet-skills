@@ -4,6 +4,7 @@
 
 ### 2026-12-28
 
+- [Claude / Opus] 發布 v0.3.0：安裝與解除安裝的行為有變，升 MINOR
 - [Claude / Opus] 修正 `sync-to-master.yml` 與 `release.yml`：宣告 `contents: write`，同步改成合併 `origin/dev`
   - repo 的 Actions 預設權限是唯讀，原本預期 push 和建立 Release 都會被拒；從 `master` 執行時也沒有本機的 `dev` 分支
 - [Claude / Opus] 修復 `generate-index.ps1` 每次 commit 都讓 `README.md` 檔尾多一個空行，PowerShell 7 還會拿掉 BOM；一併清掉累積的 29 個空行
