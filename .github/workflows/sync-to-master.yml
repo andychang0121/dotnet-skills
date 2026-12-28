@@ -8,6 +8,10 @@ on:
         required: true
         default: 'no'
 
+# repo 的 Actions 預設權限是唯讀，要另外宣告才能寫入
+permissions:
+  contents: write
+
 jobs:
   sync:
     name: 同步 dev 至 master
@@ -29,5 +33,5 @@ jobs:
       - name: 合併 dev 至 master
         run: |
           git checkout master
-          git merge dev --no-ff -m "chore: 從 dev 同步至 master"
+          git merge origin/dev --no-ff -m "chore: 從 dev 同步至 master"
           git push origin master

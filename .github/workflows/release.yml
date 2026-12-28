@@ -5,6 +5,10 @@ on:
     tags:
       - 'v*.*.*'
 
+# repo 的 Actions 預設權限是唯讀，要另外宣告才能寫入
+permissions:
+  contents: write
+
 jobs:
   release:
     name: 建立 GitHub Release
