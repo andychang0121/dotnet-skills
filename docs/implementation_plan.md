@@ -270,7 +270,6 @@ color: blue
 | 檔案 | 觸發時機 | 功能 |
 |---|---|---|
 | `validate-skills.yml` | PR | 執行 validate-skills.ps1 |
-| `sync-to-main.yml` | 手動 | dev → main 同步 |
 | `release.yml` | Push semver tag | 自動建立 GitHub Release |
 
 ---
